@@ -84,6 +84,9 @@ export interface VisitorInformationSection {
   links: ExternalLink[];
 }
 
+const keynoteCount = 5;
+const invitedCount = 10;
+
 export const site = {
   conference: 'III METMA LATAM 2027',
   title: 'Latin American Conference on Spatio-Temporal Modelling',
@@ -102,14 +105,14 @@ export const site = {
   },
   programme: {
     stats: [
-      { value: '4', label: 'Keynote Speakers' },
-      { value: '10', label: 'Invited Speakers' },
+      { value: keynoteCount, label: 'Keynote Speakers' },
+      { value: invitedCount, label: 'Invited Speakers' },
     ],
     days: [] as ProgrammeDay[],
   },
   speakers: {
-    keynoteCount: 4,
-    invitedCount: 10,
+    keynoteCount,
+    invitedCount,
     keynote: [
       {
         id: 'elias-krainski',
@@ -469,25 +472,18 @@ export const site = {
       },
     ] as VisitorInformationSection[],
   },
-  futurePages: {
-    callForPapers: {
-      status: 'Details in preparation',
-      items: [
-        'Conference scope and contribution types',
-        'Submission format and author requirements',
-        'Key submission and notification dates',
-        'Review process and presentation guidance',
-      ],
-    },
-    registration: {
-      status: 'Registration is not open',
-      items: [
-        'Registration categories and fees',
-        'Payment methods and confirmation process',
-        'Cancellation and substitution policy',
-        'Accessibility and dietary request process',
-      ],
-    },
+  callForPapers: {
+    dates: [
+      { label: 'Submissions open', date: '2027-01-02', display: '2 January 2027' },
+      { label: 'Submission deadline', date: '2027-06-15', display: '15 June 2027' },
+    ],
+  },
+  registration: {
+    earlyDeadline: '30 June 2027',
+    fees: [
+      { category: 'General public', early: 200, regular: 250 },
+      { category: 'Students', early: 50, regular: 75 },
+    ],
   },
   organizers: [institutions.uc],
   sponsors: [institutions.uc, institutions.ubb, institutions.anid],
@@ -495,6 +491,8 @@ export const site = {
     { label: 'Home', href: '/' },
     { label: 'Programme', href: '/programme' },
     { label: 'Speakers', href: '/speakers' },
+    { label: 'Call for Papers', href: '/call-for-papers' },
+    { label: 'Registration', href: '/registration' },
     { label: 'Committees', href: '/committees' },
     { label: 'Venue', href: '/venue' },
   ],

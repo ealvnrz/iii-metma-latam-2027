@@ -32,8 +32,8 @@ The site uses real routes:
 - `/speakers` — keynote and invited speakers
 - `/committees` — organizing and scientific committees
 - `/venue` — venue map, travel, and accommodation
-- `/call-for-papers` — prepared but intentionally absent from navigation and marked `noindex`
-- `/registration` — prepared but intentionally absent from navigation and marked `noindex`
+- `/call-for-papers` — submission opening date and deadline
+- `/registration` — early and regular fees, student eligibility and scholarship information
 
 Page copy is kept close to its semantic markup in `src/pages/` and reusable elements in `src/components/`. Global visual styles are defined in `src/styles/global.css`.
 
@@ -45,7 +45,7 @@ Speaker and committee records use the shared `Person` structure in `src/data/sit
 
 The portrait crop, size, format, filenames and folder conventions are documented in `public/assets/people/README.md`.
 
-The homepage and `/speakers` share four keynote slots and ten invited slots. Add confirmed speakers to the corresponding collection in `src/data/site.ts`; `PeopleGrid` fills any remaining slots automatically with numbered `To be announced` cards. Invited speakers are ordered alphabetically by first name and use five columns at 1200px and above, three at 900–1199px, two at 600–899px and one below 600px. Only public names, affiliations, countries and portraits belong in these records; keep invitation spreadsheets, candidate lists, internal notes and contact information outside the repository.
+The homepage and `/speakers` share five keynote slots and ten invited slots. Add confirmed speakers to the corresponding collection in `src/data/site.ts`. `PeopleGrid` fills any remaining slots automatically with numbered `To be announced` cards. Both speaker grids use five columns at 1200px and above, three at 900–1199px, two at 600–899px and one below 600px. Invited speakers are ordered alphabetically by first name. Only public names, affiliations, countries and portraits belong in these records. Keep invitation spreadsheets, candidate lists, internal notes and contact information outside the repository.
 
 ## Organizing and supporting institutions
 

@@ -4,35 +4,27 @@ import SitePageLayout from '../layouts/SitePageLayout.astro';
 import { site } from '../data/site';
 
 const title = 'Call for Papers | III METMA LATAM 2027';
-const description = 'Forthcoming submission information for III METMA LATAM 2027.';
-const page = site.futurePages.callForPapers;
+const description = 'Paper submission dates for III METMA LATAM 2027 in Santiago, Chile.';
 ---
 
-<SitePageLayout title={title} description={description} noindex={true}>
+<SitePageLayout title={title} description={description}>
   <PageHero
     eyebrow="Scientific contributions"
     heading="Call for Papers"
-    lead="Submission information is being prepared. This page is ready to publish once the scientific committee confirms the scope, requirements and key dates."
+    lead="We welcome contributions on spatio-temporal modelling. Submission guidelines and the link to submit your work will be posted here."
   />
 
-  <section class="detail-section detail-section-paper" aria-labelledby="call-status-title">
-    <div class="container release-grid">
-      <div>
-        <p class="release-status">{page.status}</p>
-        <h2 id="call-status-title">What will be published here</h2>
-      </div>
-      <ol class="release-list">
-        {page.items.map((item, index) => (
-          <li><span>{String(index + 1).padStart(2, '0')}</span><p>{item}</p></li>
-        ))}
-      </ol>
-    </div>
-  </section>
-
-  <section class="detail-section" aria-labelledby="call-next-title">
+  <section class="detail-section detail-section-paper" aria-labelledby="submission-dates-title">
     <div class="container detail-grid">
-      <div><p class="eyebrow">Publication status</p><h2 id="call-next-title">No action is required yet</h2></div>
-      <p class="status-note">The call is not open. Submission links and deadlines will appear only after they have been approved by the scientific committee.</p>
+      <h2 id="submission-dates-title">Submission dates</h2>
+      <dl class="submission-dates">
+        {site.callForPapers.dates.map(({ label, date, display }) => (
+          <div>
+            <dt>{label}</dt>
+            <dd><time datetime={date}>{display}</time></dd>
+          </div>
+        ))}
+      </dl>
     </div>
   </section>
 </SitePageLayout>

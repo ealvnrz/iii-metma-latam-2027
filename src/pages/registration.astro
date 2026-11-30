@@ -4,35 +4,43 @@ import SitePageLayout from '../layouts/SitePageLayout.astro';
 import { site } from '../data/site';
 
 const title = 'Registration | III METMA LATAM 2027';
-const description = 'Forthcoming registration information for III METMA LATAM 2027.';
-const page = site.futurePages.registration;
+const description = 'General and student registration fees, the early registration deadline and student scholarships for III METMA LATAM 2027.';
+const { earlyDeadline, fees } = site.registration;
 ---
 
-<SitePageLayout title={title} description={description} noindex={true}>
+<SitePageLayout title={title} description={description}>
   <PageHero
     eyebrow="Attend the conference"
     heading="Registration"
-    lead="Registration details are being prepared. This route can be activated in the main navigation as soon as categories, fees and policies are approved."
+    lead={`The last day to register at the early rate is ${earlyDeadline}.`}
   />
 
-  <section class="detail-section detail-section-paper" aria-labelledby="registration-status-title">
-    <div class="container release-grid">
+  <section class="detail-section detail-section-paper" aria-labelledby="fees-title">
+    <div class="container detail-grid">
+      <h2 id="fees-title">Registration fees</h2>
       <div>
-        <p class="release-status">{page.status}</p>
-        <h2 id="registration-status-title">Information to be confirmed</h2>
+        <table class="fee-table" aria-labelledby="fees-title">
+          <thead>
+            <tr><th scope="col">Category</th><th scope="col">Early</th><th scope="col">Regular</th></tr>
+          </thead>
+          <tbody>
+            {fees.map(({ category, early, regular }) => (
+              <tr><th scope="row">{category}</th><td>USD {early}</td><td>USD {regular}</td></tr>
+            ))}
+          </tbody>
+        </table>
+        <p class="detail-copy">The registration link and payment instructions will be posted here.</p>
       </div>
-      <ol class="release-list">
-        {page.items.map((item, index) => (
-          <li><span>{String(index + 1).padStart(2, '0')}</span><p>{item}</p></li>
-        ))}
-      </ol>
     </div>
   </section>
 
-  <section class="detail-section" aria-labelledby="registration-next-title">
+  <section class="detail-section" aria-labelledby="student-title">
     <div class="container detail-grid">
-      <div><p class="eyebrow">Publication status</p><h2 id="registration-next-title">Registration will open later</h2></div>
-      <p class="status-note">No registration form or payment link is active. Confirmed information will be published here before registration opens.</p>
+      <h2 id="student-title">Student registration</h2>
+      <div>
+        <p>To qualify for the student rate, please provide proof of current enrolment, such as a certificate of enrolment from your institution.</p>
+        <p>The organisers are considering scholarships for students, particularly those presenting posters.</p>
+      </div>
     </div>
   </section>
 </SitePageLayout>

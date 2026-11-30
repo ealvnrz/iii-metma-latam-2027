@@ -1049,11 +1049,6 @@ h3 {
   gap: 34px;
 }
 
-.people-grid-four {
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 28px;
-}
-
 .organizing-committee .people-grid,
 .scientific-committee .people-grid {
   grid-template-columns: 1fr;
@@ -1066,29 +1061,29 @@ h3 {
   }
 }
 
-.people-grid.people-grid-invited {
+.people-grid.people-grid-speakers {
   grid-template-columns: 1fr;
   gap: 32px 24px;
 }
 
-.people-grid-invited .person-card h3 {
+.people-grid-speakers .person-card h3 {
   font-size: 19px;
 }
 
 @media (min-width: 600px) {
-  .people-grid.people-grid-invited {
+  .people-grid.people-grid-speakers {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
 @media (min-width: 900px) {
-  .people-grid.people-grid-invited {
+  .people-grid.people-grid-speakers {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
 
 @media (min-width: 1200px) {
-  .people-grid.people-grid-invited {
+  .people-grid.people-grid-speakers {
     grid-template-columns: repeat(5, minmax(0, 1fr));
   }
 }
@@ -1227,66 +1222,46 @@ h3 {
   line-height: 1.35;
 }
 
-.release-grid {
-  display: grid;
-  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
-  gap: clamp(70px, 10vw, 145px);
-  align-items: start;
-}
-
-.release-grid h2 {
-  max-width: 470px;
-  margin-bottom: 0;
-  font-family: var(--font-display);
-  font-size: clamp(32px, 3.2vw, 45px);
-  font-weight: 600;
-  letter-spacing: -0.04em;
-  line-height: 1.12;
-}
-
-.release-status {
-  display: inline-flex;
-  margin-bottom: 30px;
-  padding: 7px 11px;
-  border: 1px solid rgba(0, 157, 225, 0.36);
-  background: var(--color-accent-soft);
-  color: #007db3;
-  font-size: 10px;
-  font-weight: 600;
-  letter-spacing: 0.12em;
-  line-height: 1.2;
-  text-transform: uppercase;
-}
-
-.release-list {
+.fee-table,
+.submission-dates {
   margin: 0;
-  padding: 0;
   border-top: 1px solid var(--color-line-dark);
-  list-style: none;
 }
 
-.release-list li {
-  display: grid;
-  grid-template-columns: 52px 1fr;
-  gap: 24px;
-  align-items: center;
-  min-height: 83px;
+.fee-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+
+.fee-table th,
+.fee-table td {
+  padding: 16px 0 16px 12px;
+  border-bottom: 1px solid var(--color-line);
+  text-align: right;
+}
+
+.fee-table th:first-child {
+  padding-left: 0;
+  text-align: left;
+}
+
+.fee-table td {
+  white-space: nowrap;
+}
+
+.submission-dates > div {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 4px 18px;
+  padding: 16px 0;
   border-bottom: 1px solid var(--color-line);
 }
 
-.release-list span {
-  color: var(--color-accent);
-  font-size: 11px;
-  font-weight: 600;
-  letter-spacing: 0.12em;
-}
-
-.release-list p {
+.submission-dates dd {
   margin: 0;
-  font-family: var(--font-display);
-  font-size: 17px;
   font-weight: 600;
-  line-height: 1.4;
 }
 
 .visitor-information {
@@ -1429,6 +1404,7 @@ h3 {
 
 .footer-signoff {
   display: flex;
+  flex-wrap: wrap;
   justify-content: space-between;
   gap: 30px;
   padding-top: 24px;
@@ -1446,6 +1422,7 @@ h3 {
 
 .footer-signoff nav {
   display: flex;
+  flex-wrap: wrap;
   gap: 22px;
 }
 
@@ -1460,10 +1437,6 @@ h3 {
 }
 
 @media (max-width: 1000px) {
-  .people-grid-four {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
   .hero-masthead {
     grid-template-columns: minmax(260px, 0.76fr) minmax(0, 1.24fr);
     gap: 42px;
@@ -1603,7 +1576,6 @@ h3 {
   .venue-inner,
   .venue-teaser-grid,
   .detail-grid,
-  .release-grid,
   .visitor-intro {
     grid-template-columns: 1fr;
     gap: 48px;
@@ -1783,11 +1755,8 @@ h3 {
   }
 
   .page-hero-meta {
-    display: block;
-  }
-
-  .page-hero-meta span {
-    display: none;
+    flex-wrap: wrap;
+    gap: 2px 8px;
   }
 
   .detail-section {
@@ -1795,7 +1764,6 @@ h3 {
   }
 
   .detail-section h2,
-  .release-grid h2,
   .collection-heading h2 {
     font-size: clamp(30px, 9vw, 38px);
   }
@@ -1847,11 +1815,6 @@ h3 {
 
   .visitor-links {
     display: grid;
-  }
-
-  .release-list li {
-    grid-template-columns: 38px 1fr;
-    gap: 15px;
   }
 
   .venue-page-link {
@@ -1952,7 +1915,6 @@ h3 {
   }
 
   .footer-signoff nav {
-    flex-wrap: wrap;
     margin-top: 20px;
   }
 }

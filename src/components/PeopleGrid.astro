@@ -6,22 +6,18 @@ interface Props {
   emptyMessage: string;
   preview?: boolean;
   expectedCount?: number;
-  variant?: 'default' | 'invited';
   pendingLabel?: string;
 }
 
 const {
   people, emptyMessage, preview = false, expectedCount = 0,
-  variant = 'default', pendingLabel = 'Keynote speaker',
+  pendingLabel = 'Keynote speaker',
 } = Astro.props;
 const pendingCount = Math.max(0, expectedCount - people.length);
 ---
 
 {people.length > 0 || pendingCount > 0 ? (
-  <div class:list={['people-grid', {
-    'people-grid-four': variant === 'default' && expectedCount === 4,
-    'people-grid-invited': variant === 'invited',
-  }]}>
+  <div class:list={['people-grid', { 'people-grid-speakers': expectedCount > 0 }]}>
     {people.map((person) => (
       <article class="person-card" id={preview ? undefined : person.id}>
         {person.portrait && (

@@ -479,7 +479,7 @@ export const site = {
     ],
   },
   registration: {
-    earlyDeadline: '30 June 2027',
+    earlyDeadline: { label: 'Early registration deadline', date: '2027-06-30', display: '30 June 2027' },
     fees: [
       { category: 'General public', early: 200, regular: 250 },
       { category: 'Students', early: 50, regular: 75 },

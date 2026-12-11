@@ -62,6 +62,14 @@ Affiliations and image sources checked on 26 October 2026. Carlos's portrait com
 
 Affiliation and image source checked on 3 November 2026. The portrait comes from the Universidad de Chile's Iniciativa de Datos e Inteligencia Artificial (IDIA). Source links document provenance and do not imply a reuse license.
 
+### Speakers added on 11 December 2026
+
+| Speaker | Profile / affiliation source | Original image | Local file | Dimensions |
+| --- | --- | --- | --- | --- |
+| Amanda Lenzi | [University of Edinburgh](https://www.research.ed.ac.uk/en/persons/amanda-lenzi/) | [CSML Workshop 2026 portrait](https://fsml-ucl.github.io/CSMLworkshop2026/images/amanda.jpeg) | `speakers/amanda-lenzi.jpg` | 2048 × 2048 |
+| Marcos Prates | [CRISP, Universidade Federal de Minas Gerais](https://www.crisp.ufmg.br/marcos-oliveira-prates/) | [CRISP portrait](https://www.crisp.ufmg.br/wp-content/uploads/2026/04/marcos-prates.jpg) | `speakers/marcos-prates.jpg` | 960 × 960 |
+| Martha Bohórquez | [Universidad Nacional de Colombia](https://ciencias.bogota.unal.edu.co/docente/martha-patricia-bohorquez-castaneda/) | [Facultad de Ciencias portrait](https://ciencias.bogota.unal.edu.co/wp-content/uploads/martha_bohorquez.jpg) | `speakers/martha-bohorquez.jpg` | 600 × 600 |
+
 Example portrait field:
 
 ```ts

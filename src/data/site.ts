@@ -186,6 +186,21 @@ export const site = {
           position: 'center top',
         },
       },
+      {
+        id: 'amanda-lenzi',
+        name: 'Amanda Lenzi',
+        affiliations: [{
+          institution: 'University of Edinburgh',
+          country: 'United Kingdom',
+          website: 'https://www.research.ed.ac.uk/en/persons/amanda-lenzi/',
+        }],
+        portrait: {
+          src: '/assets/people/speakers/amanda-lenzi.jpg',
+          alt: 'Portrait of Amanda Lenzi',
+          width: 2048,
+          height: 2048,
+        },
+      },
     ] as Person[],
     invited: [
       {
@@ -266,6 +281,40 @@ export const site = {
           width: 400,
           height: 248,
           position: 'center top',
+        },
+      },
+      {
+        id: 'marcos-prates',
+        name: 'Marcos Prates',
+        affiliations: [{
+          institution: 'Universidade Federal de Minas Gerais',
+          country: 'Brazil',
+          website: 'https://www.crisp.ufmg.br/marcos-oliveira-prates/',
+        }],
+        portrait: {
+          src: '/assets/people/speakers/marcos-prates.jpg',
+          alt: 'Portrait of Marcos Prates',
+          width: 960,
+          height: 960,
+          scale: 1.25,
+          origin: '50% 20%',
+        },
+      },
+      {
+        id: 'martha-bohorquez',
+        name: 'Martha Bohórquez',
+        affiliations: [{
+          institution: 'Universidad Nacional de Colombia',
+          country: 'Colombia',
+          website: 'https://ciencias.bogota.unal.edu.co/docente/martha-patricia-bohorquez-castaneda/',
+        }],
+        portrait: {
+          src: '/assets/people/speakers/martha-bohorquez.jpg',
+          alt: 'Portrait of Martha Bohórquez',
+          width: 600,
+          height: 600,
+          scale: 1.25,
+          origin: '50% 25%',
         },
       },
       {

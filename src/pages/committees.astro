@@ -7,6 +7,16 @@ import { site } from '../data/site';
 
 const title = 'Committees | III METMA LATAM 2027';
 const description = 'Organizing and scientific committees for III METMA LATAM 2027.';
+
+const scientificMembers = new Map(site.committees.scientific.map(member => [member.id, member]));
+for (const { id, name, affiliations } of [...site.speakers.keynote, ...site.speakers.invited]) {
+  scientificMembers.set(id, { id, name, affiliations });
+}
+
+const organizingIds = new Set(site.committees.organizing.map(member => member.id));
+const scientificCommittee = [...scientificMembers.values()]
+  .sort((a, b) => a.name.localeCompare(b.name, 'en'))
+  .map(member => organizingIds.has(member.id) ? { ...member, id: `scientific-${member.id}` } : member);
 ---
 
 <SitePageLayout title={title} description={description}>
@@ -32,7 +42,7 @@ const description = 'Organizing and scientific committees for III METMA LATAM 20
         <p class="eyebrow">Scientific direction</p>
         <h2 id="scientific-committee-title">Scientific committee</h2>
       </div>
-      <PeopleGrid people={site.committees.scientific} emptyMessage="The scientific committee is being formed. Names and affiliations will be published here." />
+      <PeopleGrid people={scientificCommittee} emptyMessage="The scientific committee is being formed. Names and affiliations will be published here." />
     </div>
   </section>
 
